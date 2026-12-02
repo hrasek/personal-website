@@ -60,8 +60,24 @@ Two systems, each with one job:
 - **GitHub Actions** (`.github/workflows/ci.yml`) run the checks on every pull
   request and push to `main`: lint, type check, tests, build.
 - **Azure Pipelines** (`azure-pipelines.yml`, in a private Azure DevOps
-  project) builds the site after every merge to `main` and deploys it to
-  Azure Static Web Apps.
+  project) builds and deploys the site to Azure Static Web Apps, but only
+  when a version tag is pushed. Merging a pull request deploys nothing.
+
+### Releasing
+
+Versions follow [SemVer](https://semver.org/): MAJOR for a redesign, MINOR
+for new sections or features, PATCH for fixes and text changes.
+
+```bash
+git switch main && git pull
+git tag -a v1.2.0 -m "v1.2.0"
+git push origin v1.2.0
+```
+
+The pipeline deploys only tags of the form `vMAJOR.MINOR.PATCH` that point
+to a commit on `main`. To roll back, run the pipeline in Azure DevOps for an
+older tag. Tags are never moved or deleted. Details: D19 in
+[docs/DECISIONS.md](docs/DECISIONS.md).
 
 ## Contributing workflow
 
