@@ -133,6 +133,9 @@ Entries D1 to D5 were made before this log existed and are recorded here on
 
 ## D13: Azure Static Web Apps and Azure Pipelines (6 November 2026)
 
+> The deploy trigger is superseded by D19 (2 December 2026): the pipeline
+> deploys only version tags, not every merge to `main`.
+
 - **Decision:**
   - Hosting moves from Cloudflare Pages to **Azure Static Web Apps, Free
     plan**.
@@ -362,6 +365,43 @@ Entries D1 to D5 were made before this log existed and are recorded here on
 - **Still open:** whether the managed functions add any cost on the Free
   plan (D13), checked in the Azure cost view after a few days of traffic;
   the custom domain (SPEC.md, sections 6 and 9).
+
+## D19: Deploy only on version tags (2 December 2026)
+
+- **Decision:**
+  - Merging a pull request into `main` deploys nothing. The Azure pipeline
+    runs only when a tag `vX.Y.Z` is pushed, and deploys exactly the tagged
+    commit. Every deploy therefore has a version, and I decide when to
+    release.
+  - The first step of the pipeline stops the run unless the build is for a
+    tag, the tag matches `vMAJOR.MINOR.PATCH`, and the tagged commit is part
+    of `main`. So nothing reaches production without a pull request and
+    passing CI (D6). The checkout fetches the full history for this check.
+  - Versions follow SemVer 2.0.0: MAJOR for a redesign or a big change in
+    structure, MINOR for new sections or features, PATCH for fixes and text
+    changes.
+  - Tags are annotated and never moved or deleted; a GitHub tag ruleset on
+    `v*` blocks updates and deletion (same spirit as D7). A bad release is
+    fixed with the next version.
+  - Release: `git tag -a vX.Y.Z -m "vX.Y.Z"` on an up-to-date `main`, then
+    `git push origin vX.Y.Z`. Rollback: run the pipeline manually in Azure
+    DevOps for an older tag.
+  - The first tag is `v1.0.0`, on the commit that was live when this change
+    was made (`ec780b6`, deployed 20 November 2026). It is created after
+    this change is merged, so it also tests the new trigger.
+  - `version` in `package.json` is not kept in sync with the tags; the tag
+    is the version.
+- **Why:** each release is a deliberate step with a version I can refer to
+  and roll back to, and several pull requests can go out together.
+- **Facts checked on 1 December 2026** (Microsoft docs, Azure Pipelines
+  triggers): a YAML `trigger` can include tags with `tags: include:`, and
+  without tag triggers tags don't start the pipeline. An `exclude` without
+  an `include` matches nothing, so `branches: exclude: ['*']` turns off
+  branch triggers.
+- **To verify with the first release:** that merging this change starts no
+  run, that pushing `v1.0.0` deploys, and whether a tag created through
+  GitHub Releases (instead of the command line) also starts the pipeline.
+- **Supersedes:** the deploy trigger in D13 ("after every merge to `main`").
 
 ## Open
 

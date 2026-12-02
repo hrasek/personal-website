@@ -1,20 +1,22 @@
 # Builds the site and the API, then deploys both to Azure Static Web Apps (D13).
-# Runs after every merge to main. Pull requests are checked by GitHub Actions
+# Runs only when a version tag vX.Y.Z is pushed (D19). Merging a pull request
+# into main deploys nothing. Pull requests are checked by GitHub Actions
 # (.github/workflows/ci.yml), so this pipeline only deploys.
+#
+# Release: create an annotated tag on main and push it, for example
+#   git tag -a v1.2.0 -m "v1.2.0" && git push origin v1.2.0
+# Rollback: run this pipeline manually for an older tag.
 #
 # Needs one secret pipeline variable, set in Azure DevOps and never in this file:
 #   deployment_token: the Static Web App's deployment token
 
 trigger:
   branches:
-    include:
-      - main
-  paths:
     exclude:
-      - docs
-      - README.md
-      - CLAUDE.md
-      - .github
+      - '*' # no branch triggers; an exclude without an include matches nothing
+  tags:
+    include:
+      - 'v*'
 pr: none
 
 pool:
@@ -22,6 +24,31 @@ pool:
 
 steps:
   - checkout: self
+    fetchDepth: 0 # full history, so the tag can be checked against main
+
+  # Only a SemVer tag on a commit that is part of main may reach production.
+  # Everything on main went through a pull request with passing CI (D6).
+  - script: |
+      set -euo pipefail
+      case "$BUILD_SOURCEBRANCH" in
+        refs/tags/*) ;;
+        *)
+          echo "##vso[task.logissue type=error]Not a tag: $BUILD_SOURCEBRANCH. Deploys run only for version tags."
+          exit 1
+          ;;
+      esac
+      TAG="${BUILD_SOURCEBRANCH#refs/tags/}"
+      if ! [[ "$TAG" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]; then
+        echo "##vso[task.logissue type=error]Tag $TAG is not vMAJOR.MINOR.PATCH."
+        exit 1
+      fi
+      git fetch --no-tags origin +refs/heads/main:refs/remotes/origin/main
+      if ! git merge-base --is-ancestor HEAD origin/main; then
+        echo "##vso[task.logissue type=error]Tag $TAG points to a commit that is not on main."
+        exit 1
+      fi
+      echo "Deploying $TAG ($(git rev-parse --short HEAD))"
+    displayName: Check the version tag
 
   # Use the Node version pinned in .nvmrc, the same as CI and local development (D12).
   - script: echo "##vso[task.setvariable variable=NODE_MAJOR]$(cat .nvmrc)"

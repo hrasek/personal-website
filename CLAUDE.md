@@ -20,8 +20,9 @@ It is one scrolling static page used for self-presentation.
   `src/lib/data/`. Components don't hard-code content.
 - Self-hosted fonts (Inter, JetBrains Mono). No third-party requests at load.
 - Hosting: Azure Static Web Apps (Free plan). GitHub Actions run the checks;
-  Azure Pipelines (`azure-pipelines.yml`) builds and deploys after a merge to
-  `main`.
+  Azure Pipelines (`azure-pipelines.yml`) builds and deploys only when a
+  version tag `vX.Y.Z` on `main` is pushed (D19). Merging deploys nothing;
+  tagging is Martin's step, never Claude's.
 
 ## Commands
 

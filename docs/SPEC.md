@@ -1,6 +1,6 @@
 # Personal Website – Design & Technical Specification
 
-Martin Hošek · Version 0.8 · November 2026
+Martin Hošek · Version 0.9 · December 2026
 
 > This file is the repository copy of the specification. Keep it in sync with
 > the project copy on claude.ai. Decisions and their reasons are logged in
@@ -144,7 +144,7 @@ The function answers 200 (sent), 400 with the invalid fields (`{ "error": "inval
 - **Preferred domain:** martinhosek.cz (to be checked for availability). Alternatives: martinhosek.dev, hosek.dev.
 - **Registrar (planned):** WEDOS. A .cz domain costs 160 Kč per year without VAT (193.60 Kč with VAT) for both registration and renewal, per WEDOS help, checked on 12 November 2026. Before buying, check that WEDOS DNS can point the bare domain at the Static Web App (an ALIAS or ANAME record or similar); otherwise `www` becomes the main address and the bare domain redirects to it.
 - **Hosting:** Azure Static Web Apps, Free plan (free SSL, up to 2 custom domains). It also runs the chess and contact functions as managed Azure Functions.
-- **Deployment:** a merge to `main` triggers the Azure pipeline, which builds the site and deploys it.
+- **Deployment:** pushing a version tag `vX.Y.Z` on `main` triggers the Azure pipeline, which builds the tagged commit and deploys it (D19). Merging a pull request deploys nothing.
 - **Email:** none on the site (D17), so no email address or forwarding is needed for the domain.
 - **Estimated cost:** domain about 194 Kč per year with VAT; hosting free.
 
@@ -180,7 +180,7 @@ personal-website/
 
 ## 9. Deployment and costs
 
-GitHub Actions check every pull request. After a merge to `main`, Azure Pipelines builds the site and deploys it to Azure Static Web Apps. The only running cost is the domain name.
+GitHub Actions check every pull request. Merged pull requests collect on `main`; when I push a version tag `vX.Y.Z` on `main`, Azure Pipelines builds that commit and deploys it to Azure Static Web Apps (D19). The only running cost is the domain name.
 
 | Part                                         | Cost                  | Note                                                                                                                                   |
 | -------------------------------------------- | --------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
@@ -205,6 +205,13 @@ Figures come from the official Microsoft pages [Static Web Apps quotas](https://
 7. Done 20 November 2026. Create the pipeline in Azure DevOps from the GitHub repository and run the first deploy. The site appears at its `*.azurestaticapps.net` address with HTTPS; test it there, including `/api/chess` and a real message through the contact form.
 8. Buy the domain and add it as a custom domain in the Static Web App (the bare domain and `www`, the Free plan's 2 custom domains). HTTPS certificates are free. Then set `url` in `src/lib/data/site.json` (D15).
 9. Optional later: preview deployments for pull requests (the Free plan allows 3 preview environments).
+
+**Releases (D19)**
+
+1. Merge the pull requests for the release into `main`. Nothing is deployed yet.
+2. On an up-to-date `main`: `git tag -a vX.Y.Z -m "vX.Y.Z"` and `git push origin vX.Y.Z`. Versions follow SemVer: MAJOR for a redesign, MINOR for new sections or features, PATCH for fixes and text changes.
+3. The tag starts the Azure pipeline. Its first step stops the run unless the tag is `vMAJOR.MINOR.PATCH` and points to a commit on `main`.
+4. Rollback: run the pipeline manually in Azure DevOps for an older tag. Tags are never moved or deleted; a tag ruleset on `v*` blocks it.
 
 **Branch protection (active since 5 November 2026)**
 
