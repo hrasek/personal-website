@@ -1,10 +1,10 @@
 /**
  * Site-wide SEO settings. The values live in `data/site.json`.
  *
- * `url` is the public address of the site (for example https://example.com).
- * It stays `null` until the domain is decided. While it is `null`, the build
- * leaves out everything that needs an absolute URL: the canonical link,
- * og:url, og:image, the sitemap entries and the Sitemap line in robots.txt.
+ * `url` is the public address of the site (https://www.martinhosek.cz). If it
+ * is `null`, the build leaves out everything that needs an absolute URL: the
+ * canonical link, og:url, og:image, the sitemap entries and the Sitemap line
+ * in robots.txt.
  */
 import site from './data/site.json';
 
