@@ -238,8 +238,9 @@ Entries D1 to D5 were made before this log existed and are recorded here on
   100; desktop Performance 100. Page weight 251 KiB. axe-core found no
   violations in light or dark mode at 375 and 1280 px. Best Practices loses
   points only because `/api/chess` doesn't exist in `vite preview`.
-- **To do when the domain is known:** set `url` in `site.json`, then check
-  the preview with a social card validator.
+- **Done 3 December 2026 (#22):** `url` in `site.json` is
+  `https://www.martinhosek.cz`. To check after the release: the preview in
+  a social card validator.
 
 ## D16: Contact form with Pushbullet notifications (17 November 2026)
 
