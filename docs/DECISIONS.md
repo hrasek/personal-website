@@ -335,11 +335,17 @@ Entries D1 to D5 were made before this log existed and are recorded here on
 
 ## D18: First deploy and monitoring (20 November 2026)
 
+> The custom domain is connected since D20; the open point about it is
+> answered there.
+
 - **Decision:**
   - The Static Web App `personal-website` runs in the resource group
-    `rg-personal-website`, Free plan, region West Europe, with deployment
-    source "Other". The Azure pipeline from `azure-pipelines.yml` deploys it
-    after every merge to `main`; its first run worked on 20 November 2026.
+    `rg-personal-website`, Free plan, with deployment source "Other". Its
+    region (where the functions run) is in the US East: an Azure Policy on
+    my subscription blocks West Europe, which shows as two failed "'deny'
+    Policy action" entries in the Activity log. The Azure pipeline from
+    `azure-pipelines.yml` deploys it after every merge to `main`; its first
+    run worked on 20 November 2026.
   - The site is live at its generated `*.azurestaticapps.net` address until
     the custom domain is connected. The address is in the Azure portal; it
     is left out of this public repository on purpose, so search engines
@@ -350,6 +356,12 @@ Entries D1 to D5 were made before this log existed and are recorded here on
   - Monitoring uses the built-in Static Web Apps metrics (`FunctionHits`,
     `FunctionErrors`, `SiteHits`, `SiteErrors`) under Monitoring > Metrics,
     pinned to a private portal dashboard. **No Application Insights.**
+- **Why the US region is fine:** the static pages are served from
+  Microsoft's global network close to every visitor, whatever the region.
+  Only the two functions run in the US, which adds network time to their
+  calls from Europe; for ratings loaded in the background and for sending
+  a form, that isn't noticeable, and Lighthouse measured 100 with this
+  setup.
 - **Why no Application Insights:** it is priced separately from Static Web
   Apps. Azure Monitor's first 5 GB per month per billing account are free,
   so it would very likely cost nothing here, but the metrics already show
@@ -387,9 +399,10 @@ Entries D1 to D5 were made before this log existed and are recorded here on
   - Release: `git tag -a vX.Y.Z -m "vX.Y.Z"` on an up-to-date `main`, then
     `git push origin vX.Y.Z`. Rollback: run the pipeline manually in Azure
     DevOps for an older tag.
-  - The first tag is `v1.0.0`, on the commit that was live when this change
-    was made (`ec780b6`, deployed 20 November 2026). It is created after
-    this change is merged, so it also tests the new trigger.
+  - The first tag is `v1.0.0`, created after this change was merged, so it
+    also tested the new trigger. It points to the merge commit of #33
+    (`abdfb6d`), whose site content is the same as the deploy of
+    20 November 2026 (`ec780b6`); only the pipeline changed.
   - `version` in `package.json` is not kept in sync with the tags; the tag
     is the version.
 - **Why:** each release is a deliberate step with a version I can refer to
@@ -404,8 +417,53 @@ Entries D1 to D5 were made before this log existed and are recorded here on
   GitHub Releases (instead of the command line) also starts the pipeline.
 - **Supersedes:** the deploy trigger in D13 ("after every merge to `main`").
 
+## D20: Custom domain martinhosek.cz (3 December 2026)
+
+- **Decision:**
+  - The site's address is **https://www.martinhosek.cz**. The domain
+    `martinhosek.cz` is registered at WEDOS and uses WEDOS DNS (NSSET
+    WEDOS).
+  - Both names are custom domains of the Static Web App (the Free plan's
+    limit of 2). `www.martinhosek.cz` is set as the **default domain** in
+    Azure, so `https://martinhosek.cz` answers with `301 Moved Permanently`
+    to `https://www.martinhosek.cz/`. HTTPS certificates for both names are
+    issued and renewed by Azure for free.
+  - DNS records at WEDOS (TTL 300):
+
+    | Name     | Type  | Data                                       |
+    | -------- | ----- | ------------------------------------------ |
+    | `www`    | CNAME | the generated `*.azurestaticapps.net` name |
+    | _(none)_ | TXT   | Azure's validation code for the apex       |
+    | _(none)_ | ALIAS | the generated `*.azurestaticapps.net` name |
+
+    The generated name stays out of this public repository (D18); it is
+    on the Static Web App's Overview page in the Azure portal.
+
+  - `url` in `src/lib/data/site.json` is `https://www.martinhosek.cz`
+    (#22, D15), so the canonical link, `og:url` and the sitemap name the
+    same address the redirect leads to.
+- **Why:** one address for visitors and search engines. WEDOS DNS supports
+  ALIAS for the bare domain, which Microsoft recommends over an A record
+  (an A record pins the site to one regional host instead of the global
+  network).
+- **Lessons from the setup:** the TXT record must hold the validation code,
+  not the `*.azurestaticapps.net` name; with the two values swapped, Azure
+  stays in "Validating". Check with
+  `nslookup -type=TXT martinhosek.cz 1.1.1.1`. The record's name is left
+  empty for the bare domain.
+- **Checked on 3 December 2026:** `curl -I https://martinhosek.cz` returns
+  `301` with `Location: https://www.martinhosek.cz/`;
+  `https://www.martinhosek.cz` returns `200`. The social preview shows the
+  title, description and `og-image.png`.
+- **Facts checked on 3 December 2026:** Microsoft's "Set up an apex domain
+  in Azure Static Web Apps" (ALIAS after TXT validation; alternatives Azure
+  DNS, forwarding to www, or an A record); WEDOS help "DNS - ALIAS, CNAME
+  and DNAME records" (ALIAS points the main domain to another name).
+- **Answers:** the custom domain point in D18 and the WEDOS DNS question in
+  SPEC.md, section 12.
+
 ## Open
 
-See [SPEC.md](SPEC.md), section 12: domain, licence, photo, blog, which
-projects to show, interactive board, DNS for the bare domain.
+See [SPEC.md](SPEC.md), section 12: licence, photo, blog, which projects
+to show, interactive board.
 Also the open points listed in D13 and D16.

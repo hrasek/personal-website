@@ -3,9 +3,7 @@
 Source code of Martin Hošek's personal website: a single-page portfolio
 for a software engineer with a PhD in physics.
 
-> **Status:** work in progress. Nothing is deployed yet.
-
-<!-- TODO: add the live URL once the domain is chosen (see docs/SPEC.md, section 6). -->
+> **Live at [www.martinhosek.cz](https://www.martinhosek.cz).**
 
 ## Tech stack
 

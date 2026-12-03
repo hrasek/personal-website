@@ -141,8 +141,8 @@ The function answers 200 (sent), 400 with the invalid fields (`{ "error": "inval
 
 ## 6. URL, domain and hosting
 
-- **Preferred domain:** martinhosek.cz (to be checked for availability). Alternatives: martinhosek.dev, hosek.dev.
-- **Registrar (planned):** WEDOS. A .cz domain costs 160 Kč per year without VAT (193.60 Kč with VAT) for both registration and renewal, per WEDOS help, checked on 12 November 2026. Before buying, check that WEDOS DNS can point the bare domain at the Static Web App (an ALIAS or ANAME record or similar); otherwise `www` becomes the main address and the bare domain redirects to it.
+- **Domain:** martinhosek.cz. The site's address is **https://www.martinhosek.cz**; `https://martinhosek.cz` redirects to it with `301` (D20).
+- **Registrar and DNS:** WEDOS. A .cz domain costs 160 Kč per year without VAT (193.60 Kč with VAT) for both registration and renewal, per WEDOS help, checked on 12 November 2026. DNS: `www` is a CNAME and the bare domain an ALIAS to the Static Web App, plus a TXT record for Azure's validation (D20).
 - **Hosting:** Azure Static Web Apps, Free plan (free SSL, up to 2 custom domains). It also runs the chess and contact functions as managed Azure Functions.
 - **Deployment:** pushing a version tag `vX.Y.Z` on `main` triggers the Azure pipeline, which builds the tagged commit and deploys it (D19). Merging a pull request deploys nothing.
 - **Email:** none on the site (D17), so no email address or forwarding is needed for the domain.
@@ -203,7 +203,7 @@ Figures come from the official Microsoft pages [Static Web Apps quotas](https://
 5. Done 20 November 2026 (PR #18). Add `azure-pipelines.yml`: on a push to `main`, install Node from `.nvmrc`; build the site (`npm ci`, `npm run build`); build the API (`npm ci --prefix api`, `npm run build --prefix api`, then `npm prune --omit=dev --prefix api`, so only runtime packages are uploaded); deploy with the `AzureStaticWebApp@0` task: `app_location: build`, `output_location: ''`, `api_location: api`, `skip_app_build: true`, `skip_api_build: true`, and the token from the secret variable `deployment_token` (see D13).
 6. Done 20 November 2026. Add the application setting `PUSHBULLET_TOKEN` in the Static Web App before the first deploy, so the contact form works from the start.
 7. Done 20 November 2026. Create the pipeline in Azure DevOps from the GitHub repository and run the first deploy. The site appears at its `*.azurestaticapps.net` address with HTTPS; test it there, including `/api/chess` and a real message through the contact form.
-8. Buy the domain and add it as a custom domain in the Static Web App (the bare domain and `www`, the Free plan's 2 custom domains). HTTPS certificates are free. Then set `url` in `src/lib/data/site.json` (D15).
+8. Done 3 December 2026. The domain is bought and both `www.martinhosek.cz` and `martinhosek.cz` are custom domains of the Static Web App (the Free plan's 2), with `www` as the default domain, so the bare domain redirects to it. HTTPS certificates are free. `url` in `src/lib/data/site.json` is set (D15, D20).
 9. Optional later: preview deployments for pull requests (the Free plan allows 3 preview environments).
 
 **Releases (D19)**
@@ -252,10 +252,8 @@ State checked against the repository on 20 November 2026.
 
 ## 12. Open decisions
 
-- Final domain name
 - Licence for the code (for example MIT; personal content not licensed for reuse)
 - Whether to include a photo
 - Whether to add a blog after launch
 - Which projects to show publicly
 - Whether to show an interactive board with a favourite game, or only profile link and rating
-- Whether WEDOS DNS supports pointing the bare domain at the Static Web App, or `www` becomes the main address
