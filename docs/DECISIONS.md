@@ -462,6 +462,29 @@ Entries D1 to D5 were made before this log existed and are recorded here on
 - **Answers:** the custom domain point in D18 and the WEDOS DNS question in
   SPEC.md, section 12.
 
+## D21: The CV opens in the browser (4 December 2026)
+
+- **Decision:**
+  - The hero button "View CV (PDF)" opens the CV in a new tab, in the
+    browser's PDF viewer (`ExternalLink`, with the hidden text "(opens in a
+    new tab)"). The `download` attribute is gone; visitors save the file
+    from the viewer if they want to.
+  - The file is `static/CV-hosek-martin.pdf`, so a saved copy has a useful
+    name. `staticwebapp.config.json` redirects the old `/cv.pdf` to it
+    with `301`, so links to the old address keep working.
+- **Why:** visitors see the CV before deciding to download it, and the
+  site stays open behind it.
+- **Trade-off:** some mobile browsers download PDFs instead of showing
+  them, whatever the link says; that can't be controlled from the page.
+- **Facts checked on 4 December 2026** (Microsoft docs, "Configure Azure
+  Static Web Apps"): route rules in `staticwebapp.config.json` can
+  redirect; valid status codes for a redirect are 301 and 302.
+- **To check after the release:** the PDF is served as `application/pdf`
+  without `Content-Disposition: attachment`, opens in the viewer in Chrome,
+  Firefox, Edge and Safari, and `/cv.pdf` answers with `301`.
+- **Differs from the design mockup:** the mockup's button says "Download CV
+  (PDF)"; this decision replaces that label.
+
 ## Open
 
 See [SPEC.md](SPEC.md), section 12: licence, photo, blog, which projects

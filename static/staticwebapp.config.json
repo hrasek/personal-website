@@ -2,5 +2,12 @@
 	"$schema": "https://json.schemastore.org/staticwebapp.config.json",
 	"platform": {
 		"apiRuntime": "node:22"
-	}
+	},
+	"routes": [
+		{
+			"route": "/cv.pdf",
+			"redirect": "/CV-hosek-martin.pdf",
+			"statusCode": 301
+		}
+	]
 }

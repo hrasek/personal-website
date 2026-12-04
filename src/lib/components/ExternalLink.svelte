@@ -1,6 +1,7 @@
 <!--
-	A link to another website. It opens in a new tab; the hidden text tells
-	screen-reader users so. Content comes from the data files, so the URL is a variable.
+	A link that opens in a new tab: another website, or a file such as the CV
+	PDF. The hidden text tells screen-reader users so. Content comes from the
+	data files, so the URL is a variable.
 -->
 <script lang="ts">
 	import type { Snippet } from 'svelte';

@@ -16,13 +16,11 @@
 		<div class="actions">
 			<a class="btn btn-primary" href="#projects">See projects</a>
 			{#if profile.cvUrl}
-				<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- static file, not a route -->
-				<a class="btn btn-secondary" href={profile.cvUrl} download="Martin-Hosek-CV.pdf"
-					>Download CV (PDF)</a
-				>
+				<!-- Opens in the browser's PDF viewer; visitors download it from there (D21). -->
+				<ExternalLink href={profile.cvUrl} class="btn btn-secondary">View CV (PDF)</ExternalLink>
 			{:else}
-				<!-- TODO(content): add static/cv.pdf and set cvUrl in profile.json -->
-				<span class="btn btn-secondary placeholder" aria-disabled="true"> Download CV (PDF) </span>
+				<!-- TODO(content): add static/CV-hosek-martin.pdf and set cvUrl in profile.json -->
+				<span class="btn btn-secondary placeholder" aria-disabled="true"> View CV (PDF) </span>
 			{/if}
 			<ExternalLink href={profile.links.github} class="text-link" rel="me">
 				<BrandIcon name="github" /><span>GitHub</span>
