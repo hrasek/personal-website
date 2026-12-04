@@ -33,7 +33,7 @@ The website is the extended version of my one-page CV. The CV stays short; the w
 
 The site is a single scrolling page with anchor navigation. Sections in order:
 
-1. **Hero**: name, one-line identity, buttons (See projects, Download CV) and GitHub and LinkedIn links. No email address anywhere on the site (D17).
+1. **Hero**: name, one-line identity, buttons (See projects, View CV: opens the PDF in a new tab, D21) and GitHub and LinkedIn links. No email address anywhere on the site (D17).
    - Draft line: _Software engineer with a PhD in physics. I build scrapers, RAG chatbots and backend systems in Python._
 2. **About**: 2 to 3 short paragraphs on the path from spectroscopy to software and what I am looking for.
 3. **Projects**: 3 to 5 cards. Each card has a title, 2-sentence description, tech tags, and a GitHub or demo link.
@@ -157,7 +157,7 @@ personal-website/
 │  ├─ lib/components/            # Hero, ProjectCard, Timeline, Skills, ChessBoard, ContactForm, ...
 │  ├─ lib/data/projects.json     # project content, chess.json
 │  └─ app.css                    # theme variables, base styles
-├─ static/                       # CV.pdf, favicon, social preview image, staticwebapp.config.json (API runtime)
+├─ static/                       # CV-hosek-martin.pdf, favicon, social preview image, staticwebapp.config.json (API runtime, redirects)
 ├─ api/                          # managed Azure Functions (Node 22, own package.json): /api/chess, /api/contact
 │  └─ local.settings.example.json  # placeholder settings; the real local.settings.json is gitignored
 ├─ scripts/chess-check.mjs       # calls the real chess APIs: npm run chess:check
