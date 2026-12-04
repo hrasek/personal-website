@@ -28,16 +28,17 @@
 			// Network error, timeout or invalid JSON: keep the stored values.
 		}
 	});
-	const profileUrl = content.chesscomProfileUrl as string | null;
+	const profileUrl = content.chess.chesscomProfileUrl as string | null;
 </script>
 
-<section id="chess" class="section band" aria-labelledby="chess-title">
+<section id="beyond-code" class="section band" aria-labelledby="beyond-code-title">
 	<div class="container">
-		<SectionHeading id="chess-title" eyebrow="05 — Beyond code" title={content.title} />
+		<SectionHeading id="beyond-code-title" eyebrow="05 — Beyond code" title={content.title} />
 
 		<div class="chess">
+			<h3 class="eyebrow">{content.chess.title}</h3>
 			<div class="prose">
-				{#each content.paragraphs as paragraph, i (i)}
+				{#each content.chess.paragraphs as paragraph, i (i)}
 					<p class:muted={i > 0}>{paragraph}</p>
 				{/each}
 			</div>
@@ -61,12 +62,35 @@
 				<ExternalLink href={profileUrl} class="profile-link">Chess.com profile →</ExternalLink>
 			{/if}
 		</div>
+
+		<div class="other">
+			<h3 class="eyebrow">{content.other.title}</h3>
+			<dl>
+				{#each content.other.entries as entry (entry.label)}
+					<div class="entry">
+						<dt>{entry.label}</dt>
+						<dd>
+							<ul>
+								{#each entry.values as value (value)}
+									<li>{value}</li>
+								{/each}
+							</ul>
+						</dd>
+					</div>
+				{/each}
+			</dl>
+		</div>
 	</div>
 </section>
 
 <style>
 	.chess {
 		max-width: 600px;
+	}
+
+	h3.eyebrow {
+		margin-bottom: var(--space-4);
+		font-weight: 400;
 	}
 
 	.prose p + p {
@@ -131,5 +155,48 @@
 
 	.chess :global(.profile-link:hover) {
 		text-decoration: underline;
+	}
+
+	/* Languages and licences: a short list of label and value pairs. */
+	.other {
+		max-width: 720px;
+		margin-top: var(--space-8);
+	}
+
+	dl {
+		display: grid;
+		gap: var(--space-4);
+		margin: 0;
+	}
+
+	.entry {
+		display: grid;
+		gap: var(--space-1);
+	}
+
+	@media (min-width: 640px) {
+		.entry {
+			grid-template-columns: 8rem 1fr;
+			gap: var(--space-4);
+		}
+	}
+
+	dt {
+		font-weight: 600;
+	}
+
+	dd {
+		margin: 0;
+		color: var(--color-muted);
+	}
+
+	dd ul {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	dd li + li {
+		margin-top: var(--space-1);
 	}
 </style>

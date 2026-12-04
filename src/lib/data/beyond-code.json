@@ -1,7 +1,27 @@
 {
-	"title": "Chess",
-	"paragraphs": [
-		"Chess is my main hobby. I enjoy it for the same reason I enjoy debugging: you have to see the structure of a problem and plan several steps ahead."
-	],
-	"chesscomProfileUrl": "https://www.chess.com/member/hrasek"
+	"title": "A bit more about me",
+	"chess": {
+		"title": "Chess",
+		"paragraphs": [
+			"Chess is my main hobby. I enjoy it for the same reason I enjoy debugging: you have to see the structure of a problem and plan several steps ahead."
+		],
+		"chesscomProfileUrl": "https://www.chess.com/member/hrasek"
+	},
+	"other": {
+		"title": "Languages and licences",
+		"entries": [
+			{
+				"label": "Languages",
+				"values": ["Czech (native)", "English (B2, certified)", "Basic Italian, German and Russian"]
+			},
+			{
+				"label": "Licences",
+				"values": [
+					"Driving licence (B)",
+					"Small craft skipper licence (categories M, S and C)",
+					"Restricted radiotelephone operator's certificates for inland waterways and the maritime mobile service"
+				]
+			}
+		]
+	}
 }

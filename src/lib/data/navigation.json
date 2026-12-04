@@ -3,6 +3,6 @@
 	{ "id": "projects", "label": "Projects" },
 	{ "id": "experience", "label": "Experience" },
 	{ "id": "skills", "label": "Skills" },
-	{ "id": "chess", "label": "Chess" },
+	{ "id": "beyond-code", "label": "Beyond code" },
 	{ "id": "contact", "label": "Contact" }
 ]

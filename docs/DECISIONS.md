@@ -485,6 +485,36 @@ Entries D1 to D5 were made before this log existed and are recorded here on
 - **Differs from the design mockup:** the mockup's button says "Download CV
   (PDF)"; this decision replaces that label.
 
+## D22: Skills groups, and Beyond code beyond chess (4 December 2026)
+
+- **Decision:**
+  - Skills has six groups: Languages, Web and APIs, AI and LLMs, Scraping
+    and data, Tools, Lab and research (list in SPEC.md, section 3). The
+    programming languages are ordered by how well I know them. LabVIEW
+    moves from Tools to Lab and research.
+  - The Beyond code section is no longer only about chess. Its title is
+    "A bit more about me", its anchor `#beyond-code`, and the top menu says
+    "Beyond code" instead of "Chess". The component is `BeyondCode.svelte`
+    (was `ChessSection.svelte`).
+  - Inside it are two blocks with their own headings: "Chess" (text,
+    ratings, profile link) and "Languages and licences" (spoken languages
+    with levels; my driving, small craft and radiotelephone licences; one
+    item per line). The data is grouped the same way in `beyond-code.json`.
+  - The Contact section no longer lists languages; they are only in
+    Beyond code.
+- **Why:** the old list left out most of what I work with (APIs, LLMs,
+  authentication) and the physics background. Languages and licences are
+  useful facts but not software skills, and a section with them is no
+  longer "Chess".
+- **Differs from the design mockup:** the mockup's menu has "Chess"; this
+  decision replaces it with "Beyond code".
+- **To check:** the official English names of the radiotelephone
+  certificates and the small craft licence categories; the current text
+  is my own translation.
+- **Checked on 4 December 2026:** lint, type check, 66 unit tests and the
+  build pass; axe-core found no violations in the top bar, Skills, Beyond
+  code and Contact in light and dark mode at 375 and 1280 px.
+
 ## Open
 
 See [SPEC.md](SPEC.md), section 12: licence, photo, blog, which projects

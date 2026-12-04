@@ -41,14 +41,17 @@ The site is a single scrolling page with anchor navigation. Sections in order:
 4. **Experience**: compact timeline: Software engineer at WANTED.solutions (May 2024 to October 2026), research at the Institute of Scientific Instruments (2018 to 2023), research internship in Turin (2019).
 5. **Publications** (below the Experience timeline): a count line, the Optics Letters article as a featured card, and the conference papers as a list (newest first, "First author" tag where true). Each item shows title, venue, year and a DOI link; no summaries (decided 11 November 2026). Data in `experience.json`.
 6. **Skills**: grouped lists, no percentage bars.
-   - Languages: Python, SQL, JavaScript, Matlab
-   - Web and backend: Laravel, Svelte, Selenium
-   - Data: numpy, pandas, matplotlib
-   - Tools: Docker, Git, Azure DevOps, LaTeX, LabVIEW
-7. **Beyond code**: chess is the main hobby, with floorball and football mentioned in one line.
+   - Languages: Python, JavaScript, SQL, PHP, Matlab (in order of how well I know them)
+   - Web and APIs: SvelteKit, FastAPI, gRPC, SQLAlchemy, Laravel, OAuth, JWT
+   - AI and LLMs: RAG (chunking, embeddings), Anthropic API, Microsoft Foundry
+   - Scraping and data: Selenium, SeleniumBase, numpy, pandas, matplotlib
+   - Tools: Docker, Git, Azure DevOps, LaTeX
+   - Lab and research: linear and saturated absorption spectroscopy, laser-induced breakdown spectroscopy (LIBS), LabVIEW, Autodesk Inventor
+7. **Beyond code** (title "A bit more about me", anchor `#beyond-code`, D22): chess is the main hobby, with floorball and football mentioned in one line.
    - Chess: 2 to 3 sentences on why I play and what it trains (logical and strategic thinking), a link to my Lichess or Chess.com profile with current rating, and an interactive board replaying one favourite game.
    - Other interests: one short line, no separate cards.
-8. **Contact**: intro text with languages spoken (Czech native, English B2), GitHub and LinkedIn links, and a short contact form (name, email, message) that sends me a phone notification. No email address and no location (decided 10 and 17 November 2026). If the form fails, it points to LinkedIn (see D16 and D17).
+   - Languages and licences (a second block below chess, D22): languages with levels, driving licence, small craft skipper licence and radiotelephone operator's certificates, as label and value lines in `beyond-code.json`.
+8. **Contact**: intro text (languages moved to Beyond code, D22), GitHub and LinkedIn links, and a short contact form (name, email, message) that sends me a phone notification. No email address and no location (decided 10 and 17 November 2026). If the form fails, it points to LinkedIn (see D16 and D17).
 9. **Footer**: copyright, link back to top.
 
 ## 4. Design

@@ -1,6 +1,26 @@
 [
-	{ "group": "Languages", "items": ["Python", "SQL", "JavaScript", "Matlab"] },
-	{ "group": "Web and backend", "items": ["Laravel", "Svelte", "Selenium"] },
-	{ "group": "Data", "items": ["numpy", "pandas", "matplotlib"] },
-	{ "group": "Tools", "items": ["Docker", "Git", "Azure DevOps", "LaTeX", "LabVIEW"] }
+	{ "group": "Languages", "items": ["Python", "JavaScript", "SQL", "PHP", "Matlab"] },
+	{
+		"group": "Web and APIs",
+		"items": ["SvelteKit", "FastAPI", "gRPC", "SQLAlchemy", "Laravel", "OAuth", "JWT"]
+	},
+	{
+		"group": "AI and LLMs",
+		"items": ["RAG (chunking, embeddings)", "Anthropic API", "Microsoft Foundry"]
+	},
+	{
+		"group": "Scraping and data",
+		"items": ["Selenium", "SeleniumBase", "numpy", "pandas", "matplotlib"]
+	},
+	{ "group": "Tools", "items": ["Docker", "Git", "Azure DevOps", "LaTeX"] },
+	{
+		"group": "Lab and research",
+		"items": [
+			"Linear absorption spectroscopy",
+			"Saturated absorption spectroscopy",
+			"Laser-induced breakdown spectroscopy (LIBS)",
+			"LabVIEW",
+			"Autodesk Inventor"
+		]
+	}
 ]
