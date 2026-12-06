@@ -13,7 +13,7 @@
 
 		<div class="layout">
 			<div class="intro">
-				<p class="lead">{contact.text} {contact.languages}</p>
+				<p class="lead">{contact.text}</p>
 
 				<p class="links-label muted">{contact.directLinks}</p>
 				<div class="actions">

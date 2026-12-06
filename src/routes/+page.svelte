@@ -1,6 +1,6 @@
 <script lang="ts">
 	import About from '#lib/components/About.svelte';
-	import ChessSection from '#lib/components/ChessSection.svelte';
+	import BeyondCode from '#lib/components/BeyondCode.svelte';
 	import Contact from '#lib/components/Contact.svelte';
 	import Experience from '#lib/components/Experience.svelte';
 	import Footer from '#lib/components/Footer.svelte';
@@ -22,7 +22,7 @@
 	<Experience />
 	<Skills />
 
-	<ChessSection />
+	<BeyondCode />
 
 	<Contact />
 </main>
