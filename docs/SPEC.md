@@ -50,7 +50,7 @@ The site is a single scrolling page with anchor navigation. Sections in order:
 7. **Beyond code** (title "A bit more about me", anchor `#beyond-code`, D22): chess is the main hobby, with floorball and football mentioned in one line.
    - Chess: 2 to 3 sentences on why I play and what it trains (logical and strategic thinking), a link to my Lichess or Chess.com profile with current rating, and an interactive board replaying one favourite game.
    - Other interests: one short line, no separate cards.
-   - Languages and licences (a second block below chess, D22): languages with levels, driving licence, small craft skipper licence and radiotelephone operator's certificates, as label and value lines in `beyond-code.json`.
+   - Languages and licences (a second block below chess, D22): languages with levels, driving licence, small craft skipper licence and the maritime Short Range Certificate (SRC), as label and value lines in `beyond-code.json`.
 8. **Contact**: intro text (languages moved to Beyond code, D22), GitHub and LinkedIn links, and a short contact form (name, email, message) that sends me a phone notification. No email address and no location (decided 10 and 17 November 2026). If the form fails, it points to LinkedIn (see D16 and D17).
 9. **Footer**: copyright, link back to top.
 

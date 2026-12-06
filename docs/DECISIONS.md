@@ -508,9 +508,10 @@ Entries D1 to D5 were made before this log existed and are recorded here on
   longer "Chess".
 - **Differs from the design mockup:** the mockup's menu has "Chess"; this
   decision replaces it with "Beyond code".
-- **To check:** the official English names of the radiotelephone
-  certificates and the small craft licence categories; the current text
-  is my own translation.
+- **Licences as checked on 6 December 2026:** small craft skipper licence
+  categories I, C, M and S, and the maritime Short Range Certificate (SRC).
+  "Small craft skipper licence" translates "průkaz vůdce malého plavidla";
+  it is not an official English name.
 - **Checked on 4 December 2026:** lint, type check, 66 unit tests and the
   build pass; axe-core found no violations in the top bar, Skills, Beyond
   code and Contact in light and dark mode at 375 and 1280 px.
