@@ -336,7 +336,8 @@ Entries D1 to D5 were made before this log existed and are recorded here on
 ## D18: First deploy and monitoring (20 November 2026)
 
 > The custom domain is connected since D20; the open point about it is
-> answered there.
+> answered there. "No Application Insights" is superseded by D23
+> (8 December 2026).
 
 - **Decision:**
   - The Static Web App `personal-website` runs in the resource group
@@ -515,6 +516,50 @@ Entries D1 to D5 were made before this log existed and are recorded here on
 - **Checked on 4 December 2026:** lint, type check, 66 unit tests and the
   build pass; axe-core found no violations in the top bar, Skills, Beyond
   code and Contact in light and dark mode at 375 and 1280 px.
+
+## D23: Function logs and error alerts at no cost (8 December 2026)
+
+- **Decision:**
+  - The managed functions send their logs to **Application Insights**
+    `appi-personal-website`, backed by the Log Analytics workspace
+    `log-personal-website` (both in `rg-personal-website`, East US; West
+    Europe is blocked by the Azure Policy, see D18). Server side only: no
+    Application Insights script on the page, so no cookies and no
+    third-party script (SPEC.md, section 8).
+  - Cost limits: pricing tier Pay-as-you-go, retention 30 days, daily cap
+    0.023 GB/day (the minimum) on both the Application Insights resource
+    and the workspace; the effective cap is the lower of the two.
+  - Error alert: a metric alert rule "Function errors" on the Static Web
+    App (`FunctionErrors`, Total > 0, checked every 5 minutes over 5
+    minutes) with the action group `ag-personal-website-email`, which
+    sends one email. The address lives only in Azure (D5).
+  - A monthly budget in Cost Management emails me at the first actual
+    spending, as a safeguard.
+  - Logs must never contain `PUSHBULLET_TOKEN` or the text of a contact
+    message (D17).
+- **Why:** for managed functions, runtime logs exist only through
+  Application Insights; the metrics in D18 showed that a function failed,
+  not why, and nobody was told.
+- **Facts checked on 8 December 2026:**
+  - Azure Monitor pricing page and Application Insights FAQ: the first
+    5 GB per month of Analytics Logs ingestion per billing account are
+    free; 31 days of retention are included. Above that, ingestion is
+    billed per GB (the workspace page showed USD 2.30 per GB).
+  - Daily cap docs: the cap stops billable collection for the rest of the
+    day, but some excess data is still possible and billed. With
+    0.023 GB/day the maximum is about 0.7 GB per month, well under the
+    free 5 GB, unless other workspaces in the billing account use them up.
+  - Azure Monitor pricing page (cs-cz): metric alert rules include 10
+    monitored metric time series per month for free, and 1,000 emails per
+    month are free. This rule monitors one time series. The alert wizard
+    showed the list price, USD 0.10 per month, before the free units.
+- **Checked on 8 December 2026:** requests and host logs arrive in
+  Application Insights; the action group's test email arrived; the logs
+  contain no token and no message text.
+- **To verify:** after a few days, Cost Management shows 0 for
+  monitoring; whether `FunctionErrors` also counts the 502 answers the
+  contact function returns itself (the first real failure will show).
+- **Supersedes:** "No Application Insights" in D18.
 
 ## Open
 
