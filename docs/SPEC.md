@@ -189,7 +189,7 @@ GitHub Actions check every pull request. Merged pull requests collect on `main`;
 | -------------------------------------------- | --------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
 | Hosting (Azure Static Web Apps, Free)        | Free                  | 100 GB bandwidth per month per subscription, no paid overage; 250 MB per environment; 3 preview environments; 2 custom domains; no SLA |
 | API functions (`/api/chess`, `/api/contact`) | Free (to verify)      | Managed Azure Functions inside the Static Web App on Node.js 22; whether they add any cost on the Free plan is still to be verified    |
-| Monitoring (built-in metrics)                | Free                  | Static Web Apps metrics under Monitoring > Metrics; no Application Insights, which is priced separately (D18)                          |
+| Monitoring (logs and error alert)            | Free (to verify)      | Application Insights for the functions with a 0.023 GB/day cap, under the free 5 GB per month; email alert on `FunctionErrors` (D23)   |
 | Pushbullet (free account)                    | Free                  | 500 pushes per month; pushes beyond the limit fail, and the error message points to LinkedIn                                           |
 | Azure Pipelines (private project)            | Free                  | 1 Microsoft-hosted parallel job, 1,800 minutes per month, 60 minutes per run; confirmed active in my organization                      |
 | GitHub Actions                               | Free                  | Free for standard runners in public repositories, so the repository stays public                                                       |
