@@ -683,6 +683,12 @@ Entries D1 to D5 were made before this log existed and are recorded here on
   job passed; with 3 runs the median was 0.93. GitHub's runners should be
   faster; if Performance turns out flaky there, the next step is
   adjusting the CPU throttling to the runner, not lowering the target.
+- **First CI run, PR for #26 (10 December 2026):** the job passed (median
+  1.00 in all four categories), but the first of the 5 runs scored
+  Performance 0.82 with a Total Blocking Time of 750 ms, while runs 2 to 5
+  had 0 to 10 ms and scored 1.00. The first run on a fresh runner is cold
+  (Chrome, disk cache, CPU still busy after the build), so the job now
+  makes one warm-up run and discards it before the 5 measured runs.
 - **Facts checked on 10 December 2026:** `@lhci/cli` 0.17.0 is the latest
   version on npm and needs Node.js 22.19 or later; the project uses
   Node 24 (D12).

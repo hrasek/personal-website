@@ -69,6 +69,14 @@ jobs:
         env:
           VITE_SKIP_LIVE_RATINGS: 'true'
 
+      # The first Lighthouse run on a fresh runner is consistently slower (cold
+      # Chrome and disk cache, CPU still busy after the build), so one warm-up
+      # run is made and thrown away before the 5 measured runs (D26).
+      - name: Lighthouse warm-up (discarded)
+        run: |
+          npx --yes @lhci/cli@0.17.0 collect --numberOfRuns=1
+          rm -rf .lighthouseci
+
       - name: Lighthouse CI
         run: npx --yes @lhci/cli@0.17.0 autorun
 
