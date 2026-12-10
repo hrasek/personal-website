@@ -66,7 +66,7 @@ Entries D1 to D5 were made before this log existed and are recorded here on
   - "Require linear history" off (it would block merge commits, see D7)
   - empty bypass list, so the rules apply to me too
   - required status check: the CI job `checks` (confirmed active on
-    20 November 2026)
+    20 November 2026); since 10 December 2026 also `lighthouse` (D26)
 - **Why:** every change is reviewed in a PR and checked by CI before it
   reaches production. 0 approvals because GitHub doesn't let me approve my
   own PR.
@@ -657,6 +657,43 @@ Entries D1 to D5 were made before this log existed and are recorded here on
   resources moved to a new group; resources themselves have to be
   recreated to get a new name.
 - **Supersedes:** the rename plan in D2.
+
+## D26: Lighthouse CI on every pull request (10 December 2026)
+
+- **Decision:**
+  - A second job in `ci.yml`, `lighthouse`, builds the site and runs
+    Lighthouse CI (`@lhci/cli` 0.17.0, pinned) on the static build with
+    `lighthouserc.json`: 5 runs, and the job fails when the **median**
+    score of Performance, Accessibility, Best Practices or SEO is below
+    0.95 (SPEC.md, section 8).
+  - This build sets `VITE_SKIP_LIVE_RATINGS=true`, so the chess section
+    doesn't call `/api/chess`: without Azure the endpoint doesn't exist,
+    and the failed request only lowered Best Practices (D15). The
+    production build doesn't set the variable and is unchanged.
+  - Reports are uploaded as the artifact `lighthouse-reports` (kept
+    14 days), not to Lighthouse CI's public temporary storage.
+  - `lighthouse` is a **required status check** in the ruleset on `main`
+    (D6), like `checks`: a pull request can't be merged while it fails.
+- **Why:** nothing enforced the score target; a change that makes the page
+  slower or less accessible should show up before it is merged.
+- **Measured on 10 December 2026** (Claude's 2-core sandbox, Lighthouse
+  CI 0.17.0, mobile defaults): Accessibility, Best Practices and SEO 1.00
+  in every run; Performance 0.93 to 0.96 because Total Blocking Time
+  varied between 220 and 320 ms on the slow machine. Median 0.96, so the
+  job passed; with 3 runs the median was 0.93. GitHub's runners should be
+  faster; if Performance turns out flaky there, the next step is
+  adjusting the CPU throttling to the runner, not lowering the target.
+- **First CI run, PR for #26 (10 December 2026):** the job passed (median
+  1.00 in all four categories), but the first of the 5 runs scored
+  Performance 0.82 with a Total Blocking Time of 750 ms, while runs 2 to 5
+  had 0 to 10 ms and scored 1.00. The first run on a fresh runner is cold
+  (Chrome, disk cache, CPU still busy after the build), so the job now
+  makes one warm-up run and discards it before the 5 measured runs.
+  With the warm-up, all 5 measured runs scored 1.00 in every category, so
+  `lighthouse` was made a required check right away.
+- **Facts checked on 10 December 2026:** `@lhci/cli` 0.17.0 is the latest
+  version on npm and needs Node.js 22.19 or later; the project uses
+  Node 24 (D12).
 
 ## Open
 

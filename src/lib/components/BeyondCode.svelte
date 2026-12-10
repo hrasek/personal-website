@@ -18,7 +18,10 @@
 
 	// Then ask /api/chess for live values. Any failure keeps the stored values;
 	// during `npm run dev` the endpoint doesn't exist, which is expected.
+	// The Lighthouse build in CI sets VITE_SKIP_LIVE_RATINGS=true: there is no
+	// API to call, and a failing request would only lower the score (D26).
 	onMount(async () => {
+		if (import.meta.env.VITE_SKIP_LIVE_RATINGS === 'true') return;
 		try {
 			const response = await fetch('/api/chess', { signal: AbortSignal.timeout(8000) });
 			if (!response.ok) return;

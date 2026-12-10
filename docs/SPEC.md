@@ -218,17 +218,17 @@ Figures come from the official Microsoft pages [Static Web Apps quotas](https://
 
 **Branch protection (active since 5 November 2026)**
 
-A GitHub ruleset on `main` requires a pull request for every change (0 required approvals, because I work alone), and blocks force pushes and branch deletion. Pull requests are merged with a merge commit, so linear history is not required. The CI job `checks` is a required status check in the ruleset (confirmed 20 November 2026), so a pull request cannot be merged while the checks fail. Details are in [DECISIONS.md](DECISIONS.md).
+A GitHub ruleset on `main` requires a pull request for every change (0 required approvals, because I work alone), and blocks force pushes and branch deletion. Pull requests are merged with a merge commit, so linear history is not required. The CI jobs `checks` and `lighthouse` are required status checks in the ruleset (`checks` since 20 November 2026, `lighthouse` since 10 December 2026, D26), so a pull request cannot be merged while either fails. Details are in [DECISIONS.md](DECISIONS.md).
 
 **GitHub Actions (checks and uptime)**
 
 Azure Pipelines builds and deploys the site, so Actions run quality checks on every pull request and every push to `main`. A failed check shows as a red mark before anything is merged. A second workflow, `.github/workflows/uptime.yml`, checks the live site, the bare-domain redirect and both API functions every hour and emails me when a run fails (D24). The ratings come from the chess function, so no scheduled job builds them.
 
-The workflow is `.github/workflows/ci.yml`. It uses `actions/checkout@v6` and `actions/setup-node@v6`, reads the Node version from `.nvmrc`, caches npm, and runs one job, `checks`. That job name is the required status check in the ruleset.
+The workflow is `.github/workflows/ci.yml`. It uses `actions/checkout@v6` and `actions/setup-node@v6`, reads the Node version from `.nvmrc`, caches npm, and runs two jobs, `checks` and `lighthouse` (D26), both required status checks in the ruleset.
 
 The steps are: install dependencies (`npm ci`), lint, type check, run the unit tests (including the parsing of the Chess.com and FIDE responses and the contact form validation in `api/`), test the production build, and build the API package. Action versions were checked on 5 November 2026.
 
-**Optional later:** a Lighthouse CI step to enforce the score target from section 8.
+**Lighthouse CI (D26):** the `lighthouse` job builds the site without the call to `/api/chess` (`VITE_SKIP_LIVE_RATINGS=true`), runs Lighthouse CI 5 times on the build (`lighthouserc.json`) and fails when the median score of any of the four categories is below 0.95, the target from section 8. The reports are kept as a workflow artifact for 14 days.
 
 ## 10. Content to prepare before building
 
