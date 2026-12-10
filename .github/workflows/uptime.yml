@@ -1,0 +1,65 @@
+name: Uptime
+
+# Checks from the outside that the live site and both API functions answer.
+# A failed run sends an email to whoever created this workflow (GitHub
+# notification settings: Actions → Email → only failed workflows).
+# Never sends a real contact message: the contact check fills the honeypot,
+# which the function answers with 200 without calling Pushbullet (D16).
+# Note: GitHub disables scheduled workflows in a public repository after
+# 60 days without repository activity; re-enable it under Actions.
+
+on:
+  schedule:
+    # Every hour at minute 17; the start of the hour is when GitHub's queue
+    # is busiest and scheduled runs can be delayed or dropped.
+    - cron: '17 * * * *'
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - .github/workflows/uptime.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: uptime
+  cancel-in-progress: false
+
+env:
+  SITE: https://www.martinhosek.cz
+  # --retry also retries 5xx answers, so a single short blip doesn't alert.
+  CURL: curl --silent --show-error --max-time 20 --retry 2 --retry-delay 15
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Home page answers 200 with the site's content
+        run: |
+          set -euo pipefail
+          body=$($CURL --fail "$SITE/")
+          grep -q 'Martin Hošek' <<<"$body" || { echo "::error::Home page doesn't contain the name"; exit 1; }
+
+      - name: Bare domain redirects to www
+        run: |
+          set -euo pipefail
+          result=$($CURL --output /dev/null --write-out '%{http_code} %{redirect_url}' https://martinhosek.cz/)
+          echo "Got: $result"
+          [ "$result" = "301 $SITE/" ] || { echo "::error::Expected 301 to $SITE/, got $result"; exit 1; }
+
+      - name: Chess API answers with the expected shape
+        run: |
+          set -euo pipefail
+          $CURL --fail "$SITE/api/chess" \
+            | jq -e 'has("chesscom") and has("fide") and has("fetchedAt")' >/dev/null \
+            || { echo "::error::/api/chess failed or returned an unexpected body"; exit 1; }
+
+      - name: Contact API answers (honeypot, nothing is sent)
+        run: |
+          set -euo pipefail
+          $CURL --fail --request POST "$SITE/api/contact" \
+            --header 'Content-Type: application/json' \
+            --data '{"name":"Uptime check","email":"uptime@example.com","message":"Uptime check","website":"uptime-check"}' \
+            | jq -e '.ok == true' >/dev/null \
+            || { echo "::error::/api/contact failed or returned an unexpected body"; exit 1; }
