@@ -19,8 +19,9 @@ It is one scrolling static page used for self-presentation.
 - Content (projects, chess fallback values) in local JSON or Markdown under
   `src/lib/data/`. Components don't hard-code content.
 - Self-hosted fonts (Inter, JetBrains Mono). No third-party requests at load.
-- Hosting: Azure Static Web Apps (Free plan). GitHub Actions run the checks;
-  Azure Pipelines (`azure-pipelines.yml`) builds and deploys only when a
+- Hosting: Azure Static Web Apps (Free plan). GitHub Actions run the checks
+  and an hourly uptime check (`uptime.yml`, D24; it must never send a real
+  contact message); Azure Pipelines (`azure-pipelines.yml`) builds and deploys only when a
   version tag `vX.Y.Z` on `main` is pushed (D19). Merging deploys nothing;
   tagging is Martin's step, never Claude's.
 

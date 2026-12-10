@@ -220,9 +220,9 @@ Figures come from the official Microsoft pages [Static Web Apps quotas](https://
 
 A GitHub ruleset on `main` requires a pull request for every change (0 required approvals, because I work alone), and blocks force pushes and branch deletion. Pull requests are merged with a merge commit, so linear history is not required. The CI job `checks` is a required status check in the ruleset (confirmed 20 November 2026), so a pull request cannot be merged while the checks fail. Details are in [DECISIONS.md](DECISIONS.md).
 
-**GitHub Actions (checks only)**
+**GitHub Actions (checks and uptime)**
 
-Azure Pipelines builds and deploys the site, so Actions only run quality checks on every pull request and every push to `main`. A failed check shows as a red mark before anything is merged. There are no scheduled jobs, because the ratings come from the chess function.
+Azure Pipelines builds and deploys the site, so Actions run quality checks on every pull request and every push to `main`. A failed check shows as a red mark before anything is merged. A second workflow, `.github/workflows/uptime.yml`, checks the live site, the bare-domain redirect and both API functions every hour and emails me when a run fails (D24). The ratings come from the chess function, so no scheduled job builds them.
 
 The workflow is `.github/workflows/ci.yml`. It uses `actions/checkout@v6` and `actions/setup-node@v6`, reads the Node version from `.nvmrc`, caches npm, and runs one job, `checks`. That job name is the required status check in the ruleset.
 
