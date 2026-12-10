@@ -46,3 +46,36 @@ jobs:
 
       - name: Build API (Azure Functions)
         run: npm run build:api
+
+  # Lighthouse on the production build (D26). Fails when a category's median
+  # score over 5 runs drops below 0.95 (SPEC.md, section 8). The build skips
+  # the call to /api/chess, which doesn't exist without Azure.
+  lighthouse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build without live ratings
+        run: npm run build
+        env:
+          VITE_SKIP_LIVE_RATINGS: 'true'
+
+      - name: Lighthouse CI
+        run: npx --yes @lhci/cli@0.17.0 autorun
+
+      - name: Upload Lighthouse reports
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: lighthouse-reports
+          path: .lighthouseci/reports/
+          retention-days: 14

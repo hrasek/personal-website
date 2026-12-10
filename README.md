@@ -56,7 +56,8 @@ The planned layout is described in [docs/SPEC.md](docs/SPEC.md), section 7.
 Two systems, each with one job:
 
 - **GitHub Actions** (`.github/workflows/ci.yml`) run the checks on every pull
-  request and push to `main`: lint, type check, tests, build. A second
+  request and push to `main`: lint, type check, tests, build, and Lighthouse
+  (median of 5 runs, at least 95 in every category). A second
   workflow (`.github/workflows/uptime.yml`) checks the live site and both API
   functions every hour (D24).
 - **Azure Pipelines** (`azure-pipelines.yml`, in a private Azure DevOps
