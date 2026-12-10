@@ -76,8 +76,11 @@ git push origin v1.2.0
 ```
 
 The pipeline deploys only tags of the form `vMAJOR.MINOR.PATCH` that point
-to a commit on `main`. To roll back, run the pipeline in Azure DevOps for an
-older tag. Tags are never moved or deleted. Details: D19 in
+to a commit on `main`. It records the deploy as a GitHub deployment to
+`production`, and after a successful deploy the GitHub release with notes
+from the merged pull requests is created automatically; don't create it by
+hand. To roll back, run the pipeline in Azure DevOps for an older tag. Tags
+are never moved or deleted. Details: D19 and D27 in
 [docs/DECISIONS.md](docs/DECISIONS.md).
 
 ## Contributing workflow

@@ -7,8 +7,15 @@
 #   git tag -a v1.2.0 -m "v1.2.0" && git push origin v1.2.0
 # Rollback: run this pipeline manually for an older tag.
 #
-# Needs one secret pipeline variable, set in Azure DevOps and never in this file:
+# The run is recorded as a GitHub deployment to the "production" environment
+# (D27). When it succeeds, .github/workflows/release.yml creates the GitHub
+# release for the tag. The GitHub steps never stop a deploy: if GitHub is
+# unreachable, the site is still deployed and the run shows a warning.
+#
+# Needs two secret pipeline variables, set in Azure DevOps and never in this file:
 #   deployment_token: the Static Web App's deployment token
+#   github_deployments_token: a fine-grained GitHub token for this repository
+#     with only "Deployments: Read and write"
 
 trigger:
   branches:
@@ -21,6 +28,11 @@ pr: none
 
 pool:
   vmImage: ubuntu-latest
+
+variables:
+  githubRepository: hrasek/personal-website
+  siteUrl: https://www.martinhosek.cz
+  GITHUB_DEPLOYMENT_ID: '' # set by the "GitHub: create deployment" step
 
 steps:
   - checkout: self
@@ -48,7 +60,39 @@ steps:
         exit 1
       fi
       echo "Deploying $TAG ($(git rev-parse --short HEAD))"
+      echo "##vso[task.setvariable variable=RELEASE_TAG]$TAG"
     displayName: Check the version tag
+
+  # Record the deploy on GitHub: a deployment for the tag in "production",
+  # first in progress. required_contexts is empty, because the checks run on
+  # pull requests, not on tags; auto_merge is off, the tag is deployed as is.
+  - script: |
+      set -euo pipefail
+      body=$(jq -n --arg ref "$RELEASE_TAG" --arg desc "Azure Pipelines run $BUILD_BUILDNUMBER" \
+        '{ref: $ref, environment: "production", production_environment: true,
+          required_contexts: [], auto_merge: false, description: $desc}')
+      id=$(curl --silent --show-error --fail-with-body --max-time 20 \
+        -X POST "${GITHUB_API_URL:-https://api.github.com}/repos/$GITHUB_REPOSITORY/deployments" \
+        -H "Authorization: Bearer $GITHUB_TOKEN" \
+        -H "Accept: application/vnd.github+json" \
+        -H "X-GitHub-Api-Version: 2022-11-28" \
+        -d "$body" | jq -er '.id')
+      echo "##vso[task.setvariable variable=GITHUB_DEPLOYMENT_ID]$id"
+      echo "GitHub deployment $id created for $RELEASE_TAG"
+    displayName: 'GitHub: create deployment'
+    continueOnError: true
+    env:
+      GITHUB_TOKEN: $(github_deployments_token)
+      GITHUB_REPOSITORY: $(githubRepository)
+
+  - script: bash scripts/github-deployment-status.sh in_progress
+    displayName: 'GitHub: deployment in progress'
+    condition: and(succeeded(), ne(variables['GITHUB_DEPLOYMENT_ID'], ''))
+    continueOnError: true
+    env:
+      GITHUB_TOKEN: $(github_deployments_token)
+      GITHUB_REPOSITORY: $(githubRepository)
+      SITE_URL: $(siteUrl)
 
   # Use the Node version pinned in .nvmrc, the same as CI and local development (D12).
   - script: echo "##vso[task.setvariable variable=NODE_MAJOR]$(cat .nvmrc)"
@@ -81,3 +125,23 @@ steps:
       skip_app_build: true
       skip_api_build: true
       azure_static_web_apps_api_token: $(deployment_token)
+
+  # Final status on GitHub. "success" makes .github/workflows/release.yml
+  # create the release; "failure" shows the failed deploy on GitHub.
+  - script: bash scripts/github-deployment-status.sh success
+    displayName: 'GitHub: deployment succeeded'
+    condition: and(succeeded(), ne(variables['GITHUB_DEPLOYMENT_ID'], ''))
+    continueOnError: true
+    env:
+      GITHUB_TOKEN: $(github_deployments_token)
+      GITHUB_REPOSITORY: $(githubRepository)
+      SITE_URL: $(siteUrl)
+
+  - script: bash scripts/github-deployment-status.sh failure
+    displayName: 'GitHub: deployment failed'
+    condition: and(failed(), ne(variables['GITHUB_DEPLOYMENT_ID'], ''))
+    continueOnError: true
+    env:
+      GITHUB_TOKEN: $(github_deployments_token)
+      GITHUB_REPOSITORY: $(githubRepository)
+      SITE_URL: $(siteUrl)

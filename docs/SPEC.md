@@ -209,12 +209,14 @@ Figures come from the official Microsoft pages [Static Web Apps quotas](https://
 8. Done 3 December 2026. The domain is bought and both `www.martinhosek.cz` and `martinhosek.cz` are custom domains of the Static Web App (the Free plan's 2), with `www` as the default domain, so the bare domain redirects to it. HTTPS certificates are free. `url` in `src/lib/data/site.json` is set (D15, D20).
 9. Optional later: preview deployments for pull requests (the Free plan allows 3 preview environments).
 
-**Releases (D19)**
+**Releases (D19, D27)**
 
 1. Merge the pull requests for the release into `main`. Nothing is deployed yet.
 2. On an up-to-date `main`: `git tag -a vX.Y.Z -m "vX.Y.Z"` and `git push origin vX.Y.Z`. Versions follow SemVer: MAJOR for a redesign, MINOR for new sections or features, PATCH for fixes and text changes.
 3. The tag starts the Azure pipeline. Its first step stops the run unless the tag is `vMAJOR.MINOR.PATCH` and points to a commit on `main`.
-4. Rollback: run the pipeline manually in Azure DevOps for an older tag. Tags are never moved or deleted; a tag ruleset on `v*` blocks it.
+4. The pipeline records the run as a GitHub deployment to `production` (in progress, then success or failure, with a link to the site). Its token is a fine-grained GitHub token with only "Deployments: Read and write", stored as the secret pipeline variable `github_deployments_token`.
+5. When the deployment succeeds, `.github/workflows/release.yml` creates the GitHub release for the tag with notes generated from the merged pull requests. A failed deploy creates no release.
+6. Rollback: run the pipeline manually in Azure DevOps for an older tag; its release already exists and is left as it is. Tags are never moved or deleted; a tag ruleset on `v*` blocks it.
 
 **Branch protection (active since 5 November 2026)**
 
@@ -222,7 +224,7 @@ A GitHub ruleset on `main` requires a pull request for every change (0 required 
 
 **GitHub Actions (checks and uptime)**
 
-Azure Pipelines builds and deploys the site, so Actions run quality checks on every pull request and every push to `main`. A failed check shows as a red mark before anything is merged. A second workflow, `.github/workflows/uptime.yml`, checks the live site, the bare-domain redirect and both API functions every hour and emails me when a run fails (D24). The ratings come from the chess function, so no scheduled job builds them.
+Azure Pipelines builds and deploys the site, so Actions run quality checks on every pull request and every push to `main`. A failed check shows as a red mark before anything is merged. A second workflow, `.github/workflows/uptime.yml`, checks the live site, the bare-domain redirect and both API functions every hour and emails me when a run fails (D24). A third, `.github/workflows/release.yml`, creates the GitHub release after a successful deploy (D27). The ratings come from the chess function, so no scheduled job builds them.
 
 The workflow is `.github/workflows/ci.yml`. It uses `actions/checkout@v6` and `actions/setup-node@v6`, reads the Node version from `.nvmrc`, caches npm, and runs two jobs, `checks` and `lighthouse` (D26), both required status checks in the ruleset.
 

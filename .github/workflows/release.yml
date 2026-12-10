@@ -1,0 +1,39 @@
+name: Release
+
+# Creates the GitHub release for a version tag after it has been deployed
+# (D27). The Azure pipeline records each deploy as a GitHub deployment to
+# "production"; when it sets the state to "success", GitHub sends a
+# deployment_status event and this workflow runs. A failed deploy creates no
+# release. The built-in GITHUB_TOKEN is enough, so no extra secret is needed.
+
+on:
+  deployment_status:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    if: github.event.deployment_status.state == 'success' && github.event.deployment.environment == 'production'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Create the release with generated notes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.event.deployment.ref }}
+        run: |
+          set -euo pipefail
+          if ! [[ "$TAG" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]; then
+            echo "::notice::$TAG is not a version tag, no release created."
+            exit 0
+          fi
+          # A release made by hand, or by an earlier run (a rollback deploys an
+          # older tag again), is left as it is.
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "::notice::Release $TAG already exists."
+            exit 0
+          fi
+          gh release create "$TAG" --verify-tag --generate-notes --title "$TAG"
+          echo "::notice::Release $TAG created."
