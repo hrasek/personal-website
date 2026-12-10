@@ -66,7 +66,7 @@ Entries D1 to D5 were made before this log existed and are recorded here on
   - "Require linear history" off (it would block merge commits, see D7)
   - empty bypass list, so the rules apply to me too
   - required status check: the CI job `checks` (confirmed active on
-    20 November 2026)
+    20 November 2026); since 10 December 2026 also `lighthouse` (D26)
 - **Why:** every change is reviewed in a PR and checked by CI before it
   reaches production. 0 approvals because GitHub doesn't let me approve my
   own PR.
@@ -672,8 +672,8 @@ Entries D1 to D5 were made before this log existed and are recorded here on
     production build doesn't set the variable and is unchanged.
   - Reports are uploaded as the artifact `lighthouse-reports` (kept
     14 days), not to Lighthouse CI's public temporary storage.
-  - `lighthouse` is **not** a required status check yet; add it to the
-    ruleset once it has been stable over a few pull requests.
+  - `lighthouse` is a **required status check** in the ruleset on `main`
+    (D6), like `checks`: a pull request can't be merged while it fails.
 - **Why:** nothing enforced the score target; a change that makes the page
   slower or less accessible should show up before it is merged.
 - **Measured on 10 December 2026** (Claude's 2-core sandbox, Lighthouse
@@ -689,6 +689,8 @@ Entries D1 to D5 were made before this log existed and are recorded here on
   had 0 to 10 ms and scored 1.00. The first run on a fresh runner is cold
   (Chrome, disk cache, CPU still busy after the build), so the job now
   makes one warm-up run and discards it before the 5 measured runs.
+  With the warm-up, all 5 measured runs scored 1.00 in every category, so
+  `lighthouse` was made a required check right away.
 - **Facts checked on 10 December 2026:** `@lhci/cli` 0.17.0 is the latest
   version on npm and needs Node.js 22.19 or later; the project uses
   Node 24 (D12).
