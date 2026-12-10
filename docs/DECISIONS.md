@@ -695,6 +695,60 @@ Entries D1 to D5 were made before this log existed and are recorded here on
   version on npm and needs Node.js 22.19 or later; the project uses
   Node 24 (D12).
 
+## D27: Deploys and releases on GitHub (10 December 2026)
+
+- **Decision:**
+  - The Azure pipeline records every deploy as a **GitHub deployment** to
+    the environment `production`: created right after the tag check (in
+    progress), then set to success or failure at the end, with
+    `https://www.martinhosek.cz` as the environment URL. The repository
+    page shows the current state under "Deployments", with the history
+    per tag.
+  - The pipeline uses a **fine-grained GitHub token** for this repository
+    with only "Deployments: Read and write", stored in Azure DevOps as the
+    secret pipeline variable `github_deployments_token`. It can't read or
+    push code, create tags or change settings.
+  - The deployment is created with `required_contexts: []` (the checks run
+    on pull requests, not on tags) and `auto_merge: false`.
+  - The GitHub steps use `continueOnError`: if GitHub is unreachable or the
+    token has expired, the site is still deployed and the run shows a
+    warning. The status calls live in `scripts/github-deployment-status.sh`.
+  - No link to the Azure run is sent: the Azure DevOps project is private
+    and the link would only show its organization name publicly.
+  - **GitHub releases are created automatically** by
+    `.github/workflows/release.yml`. It runs on GitHub's
+    `deployment_status` event and, when a `production` deployment of a
+    `vX.Y.Z` tag succeeds, runs
+    `gh release create <tag> --verify-tag --generate-notes` with the
+    built-in `GITHUB_TOKEN` (`contents: write`). An existing release (made
+    by hand or by an earlier deploy of the same tag, as in a rollback) is
+    left as it is. A failed deploy creates no release.
+- **Why:** people look at the repository, so the deploy state and the
+  release history belong on GitHub. Creating the release from the
+  deployment event keeps the token in Azure DevOps minimal: creating a
+  release needs "Contents: write", which would also allow pushing code.
+- **Not chosen:** an Azure Pipelines status badge in the README (only an
+  image, and it needs anonymous badge access in Azure DevOps); creating
+  the release from GitHub Actions on the tag push (#34's first plan),
+  because a release would then exist even when the deploy failed.
+- **Facts checked on 10 December 2026** (GitHub docs): creating a
+  deployment with a fine-grained token needs "Deployments" (write);
+  creating a release needs "Contents" (write); the `deployment_status`
+  event runs a workflow when a third party sets a deployment status, but
+  not for the state `inactive`.
+- **Tested on 10 December 2026** against a local imitation of the GitHub
+  API: the deployment and its three states are sent as expected, and a
+  rejected token makes only the GitHub steps fail. The release step skips
+  non-version tags and existing releases.
+- **To remember:** the token expires; renew it in GitHub and update the
+  pipeline variable before that date. When it expires, deploys still work
+  but GitHub shows no new deployments and no releases are created.
+- **To verify with `v1.1.1`:** the deployment appears on GitHub, and the
+  release is created automatically. The automation applies from the first
+  tag whose commit contains `release.yml`.
+- **Supersedes:** creating releases by hand (D19, README); D2 and D13's
+  "Actions only run checks" (Actions now also create releases).
+
 ## Open
 
 See [SPEC.md](SPEC.md), section 12: licence, photo, blog, which projects
