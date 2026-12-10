@@ -560,6 +560,78 @@ Entries D1 to D5 were made before this log existed and are recorded here on
   monitoring; whether `FunctionErrors` also counts the 502 answers the
   contact function returns itself (the first real failure will show).
 - **Supersedes:** "No Application Insights" in D18.
+- **Incident, 8 to 10 December 2026:**
+  - 8 December, 22:56 to 23:03 UTC: the functions host reported
+    "Unable to create client for AzureWebJobsStorage" (storage that Static
+    Web Apps manages for managed functions, not ours) and Azure recycled
+    it. The `FunctionErrors` alert fired with value 1. The functions
+    worked again afterwards; the last successful request before the next
+    problem was on 9 December, 17:37 UTC.
+  - Later, until 10 December: `/api/chess` answered 503 "The service is
+    unavailable.", the APIs page showed Backend Type "-" for Production,
+    and Application Insights had no entries, because no request reached a
+    function. **The `FunctionErrors` alert did not fire.** Service Health
+    showed no incident.
+  - Fixed on 10 December by running the Azure pipeline again for the
+    current tag (`v1.1.0`); afterwards Backend Type was "Function App -
+    Managed" with both functions. No code change.
+  - Lesson: `FunctionErrors` only counts errors of functions that run. A
+    check from the outside covers the rest (D24).
+- **Recovery steps** when `/api/chess` answers "The service is
+  unavailable.":
+  1. Static Web App → Settings → APIs: if Backend Type for Production is
+     "-", the platform lost the managed functions.
+  2. Azure DevOps → the pipeline → Run pipeline → tags → the current
+     version tag. The check step accepts it, because the tag is on `main`.
+  3. Check that APIs shows "Function App - Managed" and that
+     `/api/chess` returns JSON.
+  4. If that doesn't help: support request (Azure Static Web Apps,
+     managed Functions) with the times and the log lines.
+
+## D24: Hourly uptime check with GitHub Actions (10 December 2026)
+
+- **Decision:**
+  - `.github/workflows/uptime.yml` runs every hour at minute 17, on manual
+    start, and on pull requests that change it. It checks from the
+    outside:
+    1. `https://www.martinhosek.cz/` answers 200 and contains the name
+    2. `https://martinhosek.cz/` answers 301 to the www address (D20)
+    3. `/api/chess` answers 200 with `chesscom`, `fide` and `fetchedAt`
+       (values may be `null` when Chess.com or FIDE is down)
+    4. `/api/contact` answers 200 and `{ "ok": true }` to a request with
+       the honeypot filled, so nothing is sent to Pushbullet (D16)
+  - curl retries twice, 15 seconds apart, so a single short blip doesn't
+    alert. Each request times out after 20 seconds.
+  - A failed run emails me: GitHub notification settings, Actions →
+    Email → only failed workflows.
+  - GitHub Actions now also run this scheduled check, not only the
+    checks on pull requests (extends D2 and D13).
+- **Why:** the incident in D23 showed that the `FunctionErrors` alert
+  misses a backend that doesn't run at all. Both functions run in one
+  managed backend, so checks 3 and 4 cover that case.
+- **Not chosen:** Application Insights standard availability tests,
+  because they are billed when enabled (Microsoft docs, checked on
+  10 December 2026; the exact price per run wasn't published readably);
+  an external uptime service (another account with another company).
+- **Facts checked on 10 December 2026** (GitHub docs):
+  - Standard GitHub-hosted runners are free in public repositories and
+    don't use the account's included compute. The check would cost money
+    if the repository became private or used larger runners.
+  - In a public repository, scheduled workflows are disabled after 60 days
+    without repository activity. Re-enable under Actions → Uptime, or by a
+    commit that changes the cron line.
+  - Notifications for scheduled workflows go to the user who created the
+    workflow.
+  - Scheduled runs can be delayed or dropped at the start of each hour,
+    hence minute 17.
+- **Not covered:** Pushbullet failures (the honeypot skips the send) and
+  errors in the browser.
+- **Checked on 10 December 2026:** the run on PR #42 and a manual run on
+  `main` passed.
+- **To remember:** about every 50 days without other changes, check that
+  the workflow still runs.
+
+## Open
 
 ## Open
 

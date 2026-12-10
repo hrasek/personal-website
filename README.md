@@ -56,7 +56,9 @@ The planned layout is described in [docs/SPEC.md](docs/SPEC.md), section 7.
 Two systems, each with one job:
 
 - **GitHub Actions** (`.github/workflows/ci.yml`) run the checks on every pull
-  request and push to `main`: lint, type check, tests, build.
+  request and push to `main`: lint, type check, tests, build. A second
+  workflow (`.github/workflows/uptime.yml`) checks the live site and both API
+  functions every hour (D24).
 - **Azure Pipelines** (`azure-pipelines.yml`, in a private Azure DevOps
   project) builds and deploys the site to Azure Static Web Apps, but only
   when a version tag is pushed. Merging a pull request deploys nothing.
