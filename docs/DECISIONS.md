@@ -20,8 +20,9 @@ Entries D1 to D5 were made before this log existed and are recorded here on
 
 ## D2: Hosting and repository
 
-> Hosting part superseded by D13 (6 November 2026). Repository and the
-> GitHub Actions checks are unchanged.
+> Hosting part superseded by D13 (6 November 2026). The plan to rename the
+> repository is superseded by D25 (10 December 2026): it keeps its name.
+> D24 adds a scheduled uptime check to the GitHub Actions checks.
 
 - **Decision:** Cloudflare Pages hosts the site and deploys every push to
   `main`. The repository `personal-website` on GitHub is public; it will be
@@ -631,7 +632,31 @@ Entries D1 to D5 were made before this log existed and are recorded here on
 - **To remember:** about every 50 days without other changes, check that
   the workflow still runs.
 
-## Open
+## D25: Names stay `personal-website` (10 December 2026)
+
+- **Decision:**
+  - The project's identifier is `personal-website` everywhere: the GitHub
+    repository, the Azure resources and Azure DevOps. The repository is
+    **not** renamed to match the domain; issue #25 is closed as not
+    planned.
+  - Azure resource names start with a short prefix for the resource type,
+    followed by the identifier: `rg-personal-website`,
+    `appi-personal-website`, `log-personal-website`,
+    `ag-personal-website-email`. New resources follow the same pattern.
+  - The Static Web App keeps its name `personal-website` without a prefix.
+  - `martinhosek.cz` is the site's address (D20), not the project's name.
+- **Why:** the names are already consistent. Azure can't rename resource
+  groups or resources; changing the names would mean recreating the
+  Static Web App (new generated host name, so new DNS records, domain
+  validation, deployment token and application settings) and the
+  monitoring resources, with downtime risk and lost logs, for no gain for
+  visitors. A name that describes what the project is also survives a
+  change of domain.
+- **Facts checked on 10 December 2026** (Microsoft docs, Azure Resource
+  Manager FAQ; Microsoft Q&A): a resource group can't be renamed, only its
+  resources moved to a new group; resources themselves have to be
+  recreated to get a new name.
+- **Supersedes:** the rename plan in D2.
 
 ## Open
 
