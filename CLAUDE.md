@@ -62,7 +62,7 @@ Before proposing a commit, run `check`, `lint`, `test`, `build` and `build:api`.
   24 hours, ChessTools API).
 - Managed functions support Node.js 22 at most (`"apiRuntime": "node:22"`),
   so the function code must run on Node 22 even though the site builds on
-  Node 24.
+  Node 26 (D28).
 - Send Chess.com requests one at a time, with an identifying User-Agent.
   Don't put an email address in it.
 - The page ships stored fallback values (`chess.json`) and keeps them if an
