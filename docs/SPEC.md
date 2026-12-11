@@ -178,7 +178,7 @@ personal-website/
 ## 8. Quality requirements
 
 - **Performance:** Lighthouse score 95+ in all four categories; page weight under 500 KB without images (the chess board script loads lazily and is excluded from first load). Measured on the live site on 20 November 2026 (Lighthouse 13.5, incognito): 100 in all four categories on mobile and desktop, 245 KiB (D18).
-- **SEO:** title, meta description, Open Graph image, sitemap, `lang` attribute. Settings in `src/lib/data/site.json`; tags that need an absolute URL are added once `url` is set there (see D15).
+- **SEO:** title, meta description, Open Graph image, sitemap, `lang` attribute. Settings in `src/lib/data/site.json`; tags that need an absolute URL are added once `url` is set there (see D15). The site is registered in Google Search Console as a Domain property, with the sitemap submitted (D29).
 - **Privacy:** no cookies, no tracking beyond privacy-friendly analytics. The contact form collects only name, email and message; the site stores nothing, and messages pass through Pushbullet to my phone. A one-line note under the form says this.
 - **Browser support:** current versions of Chrome, Firefox, Safari, Edge.
 

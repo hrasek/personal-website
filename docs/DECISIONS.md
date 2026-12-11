@@ -775,6 +775,32 @@ Entries D1 to D5 were made before this log existed and are recorded here on
   from `.nvmrc` (`UseNode@1`) and deploys.
 - **Supersedes:** the Node 24 version in D12.
 
+## D29: Google Search Console (11 December 2026)
+
+- **Decision:**
+  - The site is registered in **Google Search Console** as a **Domain
+    property** for `martinhosek.cz`, which covers `www`, the bare domain
+    and both protocols.
+  - Ownership is verified with a TXT record `google-site-verification=…`
+    at WEDOS (empty name, TTL 300), next to Azure's validation record
+    (D20). The record stays permanently, because Google checks it again
+    from time to time. The value isn't a secret, but it isn't needed in
+    this repository either.
+  - The sitemap `https://www.martinhosek.cz/sitemap.xml` is submitted.
+  - **No Bing Webmaster Tools**: not relevant for this site's audience.
+  - No `<meta name="keywords">`: Google Search doesn't use it.
+- **Why:** search engines find the site faster, and Search Console shows
+  which searches lead to it, what is indexed and any problems.
+- **Checked on 11 December 2026:** the sitemap was read with status
+  "Success" and 1 discovered page; URL inspection of
+  `https://www.martinhosek.cz/` shows "URL is on Google", the page is
+  indexed and served over HTTPS.
+- **Facts checked on 3 December 2026** (Google Search Central): a Domain
+  property needs DNS verification and covers all subdomains, protocols
+  and paths; verification tokens are re-checked periodically; Google
+  Search doesn't use the keywords meta tag.
+- **Answers:** issue #30.
+
 ## Open
 
 See [SPEC.md](SPEC.md), section 12: licence, photo, blog, interactive
