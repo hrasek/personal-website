@@ -120,7 +120,8 @@ Entries D1 to D5 were made before this log existed and are recorded here on
 ## D12: Node.js 24 (5 November 2026)
 
 > The Cloudflare details are obsolete since D13. The pin itself stays:
-> GitHub Actions and the Azure pipeline both use `.nvmrc`.
+> GitHub Actions and the Azure pipeline both use `.nvmrc`. The version is
+> superseded by D28 (11 December 2026): Node.js 26.
 
 - **Decision:** `.nvmrc` pins Node.js 24, which Cloudflare Pages and
   `actions/setup-node` both read. `package.json` has
@@ -748,6 +749,31 @@ Entries D1 to D5 were made before this log existed and are recorded here on
   tag whose commit contains `release.yml`.
 - **Supersedes:** creating releases by hand (D19, README); D2 and D13's
   "Actions only run checks" (Actions now also create releases).
+
+## D28: Node.js 26 (11 December 2026)
+
+- **Decision:** the site, CI and the Azure pipeline build on **Node.js 26**:
+  `.nvmrc` is `26`, `engines.node` in `package.json` is `>=26` (with
+  `engine-strict`, an older Node refuses `npm install`), and
+  `@types/node` follows (`^26.6.12`). The API keeps running on Node 22
+  (`apiRuntime: node:22`), the limit for managed functions (D13, D14); its
+  own `engines` stays `>=22`.
+- **Why:** Node 26 "Lithium" has been the Active LTS line since
+  28 October 2026, with support until April 2029; Node 24 moved towards
+  maintenance. Planned in D12 as its own pull request.
+- **Facts checked on 11 December 2026** (Node.js Release Working Group
+  schedule): 26.x is Active LTS since 2026-10-28, Maintenance from
+  2027-10-20, end of life 2029-04. Latest 26.x on npm: 26.15.0. From
+  Node 27 on, every major version becomes LTS.
+- **Tested on 11 December 2026** with Node 26.15.0 and npm 11: clean
+  `npm ci`, lint, type check, 66 unit tests and the build pass; the API
+  package builds. The lockfile changes only in `@types/node` and its
+  dependency `undici-types`.
+- **To do locally:** install Node 26 before pulling this change, otherwise
+  `npm install` refuses to run (`engine-strict`).
+- **To verify with the next release:** the Azure pipeline installs Node 26
+  from `.nvmrc` (`UseNode@1`) and deploys.
+- **Supersedes:** the Node 24 version in D12.
 
 ## Open
 

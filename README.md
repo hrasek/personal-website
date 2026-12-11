@@ -16,7 +16,7 @@ for a software engineer with a PhD in physics.
 
 ## Getting started
 
-Requirements: Node.js 24 or newer (pinned in `.nvmrc`).
+Requirements: Node.js 26 or newer (pinned in `.nvmrc`).
 
 ```bash
 npm install          # install dependencies
