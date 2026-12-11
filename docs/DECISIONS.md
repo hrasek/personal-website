@@ -777,6 +777,6 @@ Entries D1 to D5 were made before this log existed and are recorded here on
 
 ## Open
 
-See [SPEC.md](SPEC.md), section 12: licence, photo, blog, which projects
-to show, interactive board.
+See [SPEC.md](SPEC.md), section 12: licence, photo, blog, interactive
+board.
 Also the open points listed in D13 and D16.
