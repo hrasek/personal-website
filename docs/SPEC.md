@@ -38,6 +38,7 @@ The site is a single scrolling page with anchor navigation. Sections in order:
 2. **About**: 2 to 3 short paragraphs on the path from spectroscopy to software and what I am looking for.
 3. **Projects**: 3 to 5 cards. Each card has a title, 2-sentence description, tech tags, and a GitHub or demo link.
    - Client work can only be shown if permitted. Otherwise build small public versions (for example a RAG chatbot over public documents, a scraper with a clean data output).
+   - The four client projects in `projects.json` are approved by my former employer with their current texts (11 December 2026). Any change to these texts needs a new approval.
 4. **Experience**: compact timeline: Software engineer at WANTED.solutions (May 2024 to October 2026), research at the Institute of Scientific Instruments (2018 to 2023), research internship in Turin (2019).
 5. **Publications** (below the Experience timeline): a count line, the Optics Letters article as a featured card, and the conference papers as a list (newest first, "First author" tag where true). Each item shows title, venue, year and a DOI link; no summaries (decided 11 November 2026). Data in `experience.json`.
 6. **Skills**: grouped lists, no percentage bars.
@@ -242,7 +243,7 @@ State checked against the repository on 20 November 2026.
 - [ ] Professional photo (optional; see section 12)
 - [x] Social preview image (text only), added 12 November 2026
 - [x] LinkedIn URL, in `profile.json`
-- [ ] Permission check for the client work shown (the four projects other than this website)
+- [x] Permission check for the client work shown (the four projects other than this website): my former employer approved the texts exactly as they are on the site, 11 December 2026
 - [x] Chess: Chess.com username (`hrasek`) and FIDE ID (`345652`), decided 12 November 2026
 - [ ] Chess: personal text has 1 sentence in `beyond-code.json` (2 to 3 planned); a favourite game as PGN only if the board is shown (see section 12)
 - [x] Pushbullet account and access token; test note received on Android, 17 November 2026; contact form tested on the live site, 20 November 2026
@@ -260,5 +261,4 @@ State checked against the repository on 20 November 2026.
 - Licence for the code (for example MIT; personal content not licensed for reuse)
 - Whether to include a photo
 - Whether to add a blog after launch
-- Which projects to show publicly
 - Whether to show an interactive board with a favourite game, or only profile link and rating
