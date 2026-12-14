@@ -801,6 +801,32 @@ Entries D1 to D5 were made before this log existed and are recorded here on
   Search doesn't use the keywords meta tag.
 - **Answers:** issue #30.
 
+## D30: Recommendation under WANTED.solutions (14 December 2026)
+
+- **Decision:**
+  - The Experience entry for WANTED.solutions shows the recommendation
+    letter by **Marek Čerjak, Co-Founder, WANTED.solutions**.
+  - Always visible: one sentence from the letter as a quote ("I can
+    recommend Martin to any team looking for a thoughtful and dependable
+    engineer."), with author and role, as `<figure>` with `<blockquote>`
+    and `<figcaption>`.
+  - Below it, a native `<details>` block "Read the full recommendation"
+    opens the whole letter in its four paragraphs. No JavaScript; it works
+    by touch, keyboard and screen reader, and the text stays in the HTML
+    for search engines.
+  - The text is **verbatim**; the wording is approved and must not be
+    edited. It is stored with the job in `src/lib/data/experience.json`
+    (`recommendation`: `excerpt`, `paragraphs`, `author`, `role`), not in
+    the component.
+  - An accent line on the left, no quotation-mark graphics. The full
+    letter is not offered as a PDF.
+- **Why:** the full letter shown at once made the timeline long and broke
+  the page's calm layout; one strong sentence keeps the timeline compact,
+  and readers who want more can open the rest.
+- **Not chosen:** showing the full text on hover: touch screens have no
+  hover, and keyboard users couldn't reach it.
+- **Answers:** the issue for the recommendation quote.
+
 ## Open
 
 See [SPEC.md](SPEC.md), section 12: licence, photo, blog, interactive
