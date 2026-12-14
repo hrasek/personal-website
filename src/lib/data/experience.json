@@ -4,7 +4,18 @@
 			"period": "May 2024 — Oct 2026",
 			"role": "Software engineer",
 			"organization": "WANTED.solutions s.r.o.",
-			"details": "Scrapers, chatbots with RAG, Azure DevOps, backend development"
+			"details": "Scrapers, chatbots with RAG, Azure DevOps, backend development",
+			"recommendation": {
+				"excerpt": "I can recommend Martin to any team looking for a thoughtful and dependable engineer.",
+				"paragraphs": [
+					"Martin worked with us at WANTED.solutions as a software engineer from May 2024 to October 2026. During that time he became one of the people we relied on most.",
+					"As a small company we needed people who could work across the whole stack, and Martin did exactly that. He handled backend, frontend and DevOps, and did not consider a feature finished until it was running reliably in production, with Docker images, Helm charts and deployment pipelines in place. He takes real ownership of his code once it is deployed.",
+					"His PhD in physics shows in how he works. He takes a problem apart carefully, checks his assumptions and explains his decisions clearly. He was also easy to work with: calm, honest about risks and always willing to help colleagues.",
+					"I can recommend Martin to any team looking for a thoughtful and dependable engineer."
+				],
+				"author": "Marek Čerjak",
+				"role": "Co-Founder, WANTED.solutions"
+			}
 		},
 		{
 			"period": "Sep 2018 — Aug 2023",

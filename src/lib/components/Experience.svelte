@@ -17,6 +17,27 @@
 					<div>
 						<h3>{job.role}</h3>
 						<p class="muted">{job.organization} · {job.details}</p>
+						{#if 'recommendation' in job && job.recommendation}
+							<div class="recommendation">
+								<figure>
+									<blockquote>
+										<p>{job.recommendation.excerpt}</p>
+									</blockquote>
+									<figcaption>
+										{job.recommendation.author},
+										<span class="muted">{job.recommendation.role}</span>
+									</figcaption>
+								</figure>
+								<details>
+									<summary>Read the full recommendation</summary>
+									<blockquote class="full">
+										{#each job.recommendation.paragraphs as paragraph (paragraph)}
+											<p>{paragraph}</p>
+										{/each}
+									</blockquote>
+								</details>
+							</div>
+						{/if}
 					</div>
 				</li>
 			{/each}
@@ -65,5 +86,48 @@
 
 	h3 {
 		font-size: 1.25rem;
+	}
+
+	.recommendation {
+		max-width: var(--text-max);
+		margin: var(--space-4) 0 0;
+		padding-left: var(--space-4);
+		border-left: 3px solid var(--color-accent);
+	}
+
+	.recommendation figure {
+		margin: 0;
+	}
+
+	.recommendation blockquote {
+		margin: 0;
+		line-height: 1.6;
+	}
+
+	figure blockquote {
+		font-style: italic;
+	}
+
+	figcaption {
+		margin-top: var(--space-2);
+		font-size: 0.875rem;
+	}
+
+	details {
+		margin-top: var(--space-3);
+	}
+
+	summary {
+		width: fit-content;
+		font-size: 0.875rem;
+		font-weight: 600;
+		color: var(--color-accent);
+		cursor: pointer;
+	}
+
+	.full {
+		display: grid;
+		gap: var(--space-3);
+		margin-top: var(--space-3);
 	}
 </style>

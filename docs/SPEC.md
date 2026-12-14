@@ -39,7 +39,7 @@ The site is a single scrolling page with anchor navigation. Sections in order:
 3. **Projects**: 3 to 5 cards. Each card has a title, 2-sentence description, tech tags, and a GitHub or demo link.
    - Client work can only be shown if permitted. Otherwise build small public versions (for example a RAG chatbot over public documents, a scraper with a clean data output).
    - The four client projects in `projects.json` are approved by my former employer with their current texts (11 December 2026). Any change to these texts needs a new approval.
-4. **Experience**: compact timeline: Software engineer at WANTED.solutions (May 2024 to October 2026), research at the Institute of Scientific Instruments (2018 to 2023), research internship in Turin (2019).
+4. **Experience**: compact timeline: Software engineer at WANTED.solutions (May 2024 to October 2026), research at the Institute of Scientific Instruments (2018 to 2023), research internship in Turin (2019). Under WANTED.solutions, one sentence from the recommendation by Marek Čerjak (Co-Founder) is shown as a quote with author and role; the full letter (verbatim) opens below it in a "Read the full recommendation" `<details>` block (D30).
 5. **Publications** (below the Experience timeline): a count line, the Optics Letters article as a featured card, and the conference papers as a list (newest first, "First author" tag where true). Each item shows title, venue, year and a DOI link; no summaries (decided 11 November 2026). Data in `experience.json`.
 6. **Skills**: grouped lists, no percentage bars.
    - Languages: Python, JavaScript, SQL, PHP, Matlab (in order of how well I know them)
